@@ -152,6 +152,7 @@ describe('resolveOpenAICompatConfig', () => {
     ['ruapi', 'https://www.ruapi.ai/v1', 'deepseek-flash'],
     ['inference', 'https://api.inference.net/v1', 'deepseek-v4.1-flash-1017'],
     ['atlara', 'https://api.atlara.ai/v1', 'DeepSeek-V4.1-Flash'],
+    ['notholy', 'https://api.notholy.com/v1', 'notholy-vector'],
   ])('resolves %s with its hosted endpoint and default model', (id, baseUrl, defaultModel) => {
     process.env.CLAUDE_MEM_OPENAI_COMPAT_PRESET = id;
     process.env.CLAUDE_MEM_OPENAI_COMPAT_API_KEY = 'fixture-preset-key';

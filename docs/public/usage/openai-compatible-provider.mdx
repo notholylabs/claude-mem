@@ -138,6 +138,7 @@ endpoint or model you pinned yourself.
 | `ruapi` | `https://www.ruapi.ai/v1` | yes |
 | `inference` | `https://api.inference.net/v1` | yes |
 | `atlara` | `https://api.atlara.ai/v1` | yes |
+| `notholy` | `https://api.notholy.com/v1` | yes |
 | `deepseek` | `https://api.deepseek.com/v1` | yes |
 | `opencode-go` | `https://opencode.ai/inference/go/openai/v1` | yes |
 | `opencode-zen` | `https://opencode.ai/inference/openai/v1` | yes |
@@ -1018,6 +1019,34 @@ the dashboard. `DeepSeek-V4.1-Flash` is served by hosted providers either way.
   "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "atlara",
   "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your Atlara key>",
   "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "DeepSeek-V4.1-Flash"
+}
+```
+
+## NotHoly
+
+[NotHoly](https://notholy.com) is a pay-as-you-go OpenAI-compatible API for
+abliterated open-weight models, aimed at offensive security work such as
+reverse engineering and pentesting, at `https://api.notholy.com/v1`. Model ids
+are passed verbatim, such as `notholy-vector` (the preset's default, 1M
+context). `GET https://api.notholy.com/v1/models` lists available models with
+context windows and prices without an API key. Create an `nh_live_...` key on the
+[NotHoly API keys page](https://notholy.com/console/api-keys); setup notes are
+in [the NotHoly docs](https://docs.notholy.com). Billing is prepaid in USD.
+
+NotHoly is operated by the holder of CNPJ `59.611.478/0001-09`, registered in
+Palhoça, Santa Catarina, Brazil, and its
+[terms](https://notholy.com/en/terms) are governed by Brazilian law. Per its
+[docs](https://docs.notholy.com/en), the API does not store prompts or
+responses and keeps metadata only: time, model, token counts, cost, latency and
+status. Per its [privacy policy](https://notholy.com/en/privacy), requests are
+sent to AI data center partners to generate the answers.
+
+```json
+{
+  "CLAUDE_MEM_PROVIDER": "openai-compatible",
+  "CLAUDE_MEM_OPENAI_COMPAT_PRESET": "notholy",
+  "CLAUDE_MEM_OPENAI_COMPAT_API_KEY": "<your NotHoly nh_live_... key>",
+  "CLAUDE_MEM_OPENAI_COMPAT_MODEL": "notholy-vector"
 }
 ```
 

@@ -320,6 +320,15 @@ export const OPENAI_COMPAT_PRESETS: readonly OpenAICompatPreset[] = [
     hint: 'Key from API Keys at cloud.atlara.ai; model ids such as DeepSeek-V4.1-Flash or GLM-5.3, listed with prices by GET api.atlara.ai/v1/model-catalogue, no key needed.',
   },
   {
+    id: 'notholy',
+    label: 'NotHoly (notholy.com)',
+    baseUrl: 'https://api.notholy.com/v1',
+    // The default model in the provider's own catalog. Ids are passed verbatim.
+    defaultModel: 'notholy-vector',
+    requiresApiKey: true,
+    hint: 'Key (nh_live_...) from notholy.com/console/api-keys; default model notholy-vector (1M context), live catalog with prices at GET api.notholy.com/v1/models, no key needed.',
+  },
+  {
     id: 'deepseek',
     label: 'DeepSeek',
     baseUrl: 'https://api.deepseek.com/v1',
